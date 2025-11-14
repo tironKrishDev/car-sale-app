@@ -1,3 +1,4 @@
+import CategoryList from '@/pages/features/catergory/CategoryList';
 import { Form } from '@inertiajs/react';
 import { useEffect } from 'react';
 
@@ -41,6 +42,10 @@ function PostForm({ post = null }) {
                             <div className="mb-3">
                                 <input type="text" name="email" />
                                 {errors.email && <div>{errors.email}</div>}
+                            </div>
+
+                            <div className="mb-3">
+                                <CategoryList />
                             </div>
 
                             <button type="submit" disabled={processing}>

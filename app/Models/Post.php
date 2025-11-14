@@ -11,4 +11,10 @@ class Post extends Model
         'phone',
         'email',
     ];
+
+
+    public function category()
+    {
+        return $this->belongsTo(Catergory::class);
+    }
 }

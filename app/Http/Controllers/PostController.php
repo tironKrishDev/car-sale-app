@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\PostRequest;
+use App\Models\Catergory;
 use App\Models\Post;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -16,18 +17,21 @@ class PostController extends Controller
         // $name = Post::all()->first();
         // $name = Post::find(22);
         // $name = Post::findOrFail(22);
+        return Inertia::render('posts/postList', [
+            'posts' => $posts,
 
+        ]);
         // dd($name);
 
-        return Inertia::render('posts/postList', [
-            'posts' => $posts
-        ]);
+
     }
 
     public function create(Post $post)
     {
 
-        return Inertia::render('posts/postShow');
+        return Inertia::render('posts/postShow',[
+            'categories' => Catergory::all(),
+        ]);
     }
 
 
